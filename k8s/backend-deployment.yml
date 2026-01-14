@@ -1,0 +1,44 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: msapp
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: backend } }
+  template:
+    metadata: { labels: { app: backend } }
+    spec:
+      containers:
+      - name: backend
+        image: <ECR_OR_LOCAL>/backend:1.0.0
+        ports: [{ containerPort: 8000 }]
+        livenessProbe:
+          httpGet: { path: /health, port: 8000 }
+          initialDelaySeconds: 10
+        readinessProbe:
+          httpGet: { path: /health, port: 8000 }
+          initialDelaySeconds: 5
+        resources:
+          requests: { cpu: "100m", memory: "128Mi" }
+          limits:   { cpu: "250m", memory: "256Mi" }
+        env:
+        - name: DB_HOST
+          value: postgres
+        - name: DB_USER
+          valueFrom: { secretKeyRef: { name: db-secret, key: user } }
+        - name: DB_PASSWORD
+          valueFrom: { secretKeyRef: { name: db-secret, key: password } }
+        - name: DB_NAME
+          value: appdb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: msapp
+spec:
+  selector: { app: backend }
+  ports: [{ port: 8000, targetPort: 8000 }]
+

@@ -1,0 +1,15 @@
+
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Multi-service App</title></head>
+  <body>
+    <h1>Frontend</h1>
+    <div id="resp">Loading...</div>
+    <script>
+      fetch('/api/message').then(r => r.json()).then(d => {
+        document.getElementById('resp').innerText = d.message;
+      }).catch(e => { document.getElementById('resp').innerText = e; });
+    </script>
+  </body>
+</html>
+
