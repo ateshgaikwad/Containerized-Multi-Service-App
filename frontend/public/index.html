@@ -5,11 +5,13 @@
   <body>
     <h1>Frontend</h1>
     <div id="resp">Loading...</div>
-    <script>
-      fetch('/api/message').then(r => r.json()).then(d => {
-        document.getElementById('resp').innerText = d.message;
-      }).catch(e => { document.getElementById('resp').innerText = e; });
-    </script>
+<script>
+  fetch('/api/message')
+    .then(r => r.json())
+    .then(d => { document.getElementById('resp').innerText = d.message; })
+    .catch(e => { document.getElementById('resp').innerText = 'Error: ' + e; });
+</script>
+
   </body>
 </html>
 
